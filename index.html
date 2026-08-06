@@ -3024,8 +3024,9 @@
       /* ─── CONFIG ─── */
       const SUPABASE_URL = "https://szouczgiuhedynyshpbb.supabase.co";
       const SUPABASE_KEY = "sb_publishable_JEvVHrobhuPoU6Z5xkMr2Q_pw8tvzHP";
-      const CACHE_KEY = "xedge_tools_v2";
+      const CACHE_KEY = "xedge_tools_v3";
       const CACHE_TTL = 5 * 60 * 1000; // 5 min
+      const FEATURED_TOP_TOOLS = ["realvoice"];
       const PRIORITY = ["chatgpt", "chat gpt", "runway", "notion", "leonardo", "copilot", "midjourney", "mid journey", "perplexity", "claude", "gemini", "grok"];
 
       /* ─── UTILS ─── */
@@ -3178,9 +3179,15 @@
           return;
         }
 
-        // Try priority match, fall back to first 8
-        const prioritized = tools.filter(t => PRIORITY.some(p => normalize(t.name).includes(p)));
-        const list = (prioritized.length >= 4 ? prioritized : tools).slice(0, 8);
+        // Put explicitly featured tools first, then fill the row with priority matches.
+        const featured = FEATURED_TOP_TOOLS
+          .map(name => tools.find(t => normalize(t.name) === name))
+          .filter(Boolean);
+        const prioritized = tools.filter(t =>
+          !featured.includes(t) && PRIORITY.some(p => normalize(t.name).includes(p))
+        );
+        const candidates = prioritized.length >= 4 ? prioritized : tools.filter(t => !featured.includes(t));
+        const list = [...featured, ...candidates].slice(0, 8);
 
         scroller.innerHTML = list.map(t => `
         <div class="xe-tool-card" style="scroll-snap-align:start;">
