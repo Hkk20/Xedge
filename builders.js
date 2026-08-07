@@ -24,13 +24,43 @@
     appsscript: { logo: "https://www.google.com/s2/favicons?domain=script.google.com&sz=128", link: "https://script.google.com/" },
     googlesheets: { logo: "https://www.google.com/s2/favicons?domain=sheets.google.com&sz=128", link: "https://www.google.com/sheets/about/" },
     momentumhive: { logo: "https://www.google.com/s2/favicons?domain=momentumhive.app&sz=128", link: "https://momentumhive.app/" },
-    claude: { logo: "https://www.google.com/s2/favicons?domain=claude.ai&sz=128", link: "https://claude.ai/" }
+    claude: { logo: "https://www.google.com/s2/favicons?domain=claude.ai&sz=128", link: "https://claude.ai/" },
+    nextjs: { logo: "https://www.google.com/s2/favicons?domain=nextjs.org&sz=128", link: "https://nextjs.org/" },
+    vercel: { logo: "https://www.google.com/s2/favicons?domain=vercel.com&sz=128", link: "https://vercel.com/" },
+    convex: { logo: "https://www.google.com/s2/favicons?domain=convex.dev&sz=128", link: "https://www.convex.dev/" },
+    clerk: { logo: "https://www.google.com/s2/favicons?domain=clerk.com&sz=128", link: "https://clerk.com/" },
+    stripe: { logo: "https://www.google.com/s2/favicons?domain=stripe.com&sz=128", link: "https://stripe.com/" },
+    tailwind: { logo: "https://www.google.com/s2/favicons?domain=tailwindcss.com&sz=128", link: "https://tailwindcss.com/" },
+    geminiflash: { logo: "https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128", link: "https://gemini.google.com/" },
+    resend: { logo: "https://www.google.com/s2/favicons?domain=resend.com&sz=128", link: "https://resend.com/" },
+    chatgptterra: { logo: "https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128", link: "https://chatgpt.com/" },
+    chatgptsol: { logo: "https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128", link: "https://chatgpt.com/" },
+    gptimagegen2: { logo: "https://www.google.com/s2/favicons?domain=openai.com&sz=128", link: "https://openai.com/images/" },
+    claudedesign: { logo: "https://www.google.com/s2/favicons?domain=claude.ai&sz=128", link: "https://claude.ai/" },
+    chatgptvoice: { logo: "https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128", link: "https://chatgpt.com/" }
   };
   let toolDirectoryPromise;
 
   // Keep every approved story here. The newest `publishedAt` value is the only
   // story shown on the homepage; this full list is always shown on builders.html.
   const stories = [
+    {
+      slug: "alex-finn-vibe-code-stack",
+      name: "Alex Finn",
+      role: "Founder, Ship/It Weekly",
+      initials: "AF",
+      photo: "assets/builders/alex-finn.png",
+      accent: "linear-gradient(135deg, #6366f1, #2563eb)",
+      label: "Latest builder",
+      publishedAt: "2026-08-07",
+      quote: [
+        "Every app I vibe-code uses this stack. It’s beginner-friendly and free to start.",
+        "Next.js for the web app, Vercel for hosting, Convex for the database, Clerk for auth, Stripe for payments, Tailwind for styling, and Resend for email.",
+        "For AI: ChatGPT Terra for lighter logic, ChatGPT Sol for heavier reasoning and creative work, and Gemini Flash for lower-cost tasks. I design with GPT Image Gen 2 and Claude Design, then build it all in the Codex desktop app with ChatGPT Voice."
+      ],
+      stack: ["Next.js", "Vercel", "Convex", "Clerk", "Stripe", "Tailwind", "ChatGPT Terra", "ChatGPT Sol", "Gemini Flash", "Resend", "GPT Image Gen 2", "Claude Design", "Codex", "ChatGPT Voice"],
+      takeaway: "A beginner stack gets easier to use when each tool has one clear job."
+    },
     {
       slug: "momentumhive-builder",
       name: "Zvonko Biškup",
