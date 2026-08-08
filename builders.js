@@ -45,6 +45,29 @@
   // story shown on the homepage; this full list is always shown on builders.html.
   const stories = [
     {
+      slug: "ljyjeffrey",
+      name: "ljyjeffrey",
+      role: "Indie builder",
+      project: { name: "Stanley", link: "https://www.getstanley.ai/welcome?ref=ljyjeffrey" },
+      initials: "LJ",
+      photo: "assets/builders/community-builder.png",
+      accent: "linear-gradient(135deg, #0f766e, #2563eb)",
+      label: "Latest builder",
+      publishedAt: "2026-08-07",
+      quote: [
+        "I use and pay for both Claude Code (main) and Codex for programming. They're essential day-to-day.",
+        "SwiftUI for frontend, then Next.js + Supabase + Vercel for smaller projects that need a backend. Clerk handles authentication. Stanley helps with content ideation and writing, while Screeny is used to showcase my mobile app."
+      ],
+      stack: ["Claude", "Codex", "SwiftUI", "Next.js", "Supabase", "Vercel", "Clerk", "Stanley", "Screeny"],
+      builds: [
+        { name: "MiniPaper Wallpaper Maker", link: "https://apps.apple.com/us/app/minipaper-wallpaper-maker/id1665815391" },
+        { name: "Bobbin", link: "https://bobbin.now/" },
+        { name: "Stanley", link: "https://www.getstanley.ai/welcome?ref=ljyjeffrey" }
+      ],
+      advice: "Don't chase the latest shiny tool. Learn and understand new tools, but choose the one that doesn't frustrate you or send you in circles. Support indie developers whenever you can.",
+      takeaway: "Pick the tools that let you keep moving, then learn them deeply."
+    },
+    {
       slug: "alex-finn-vibe-code-stack",
       name: "Alex Finn",
       role: "Founder, Ship/It Weekly",
@@ -131,20 +154,45 @@
     wrap.appendChild(avatar(story));
     const byline = el("div", "builder-byline");
     byline.appendChild(el("strong", "", story.name));
-    byline.appendChild(el("span", "", story.role));
+    const role = el("span", "builder-role", story.role);
+    if (story.project) {
+      role.appendChild(document.createTextNode(" | "));
+      const projectLink = el("a", "builder-project-link", story.project.name);
+      projectLink.href = story.project.link;
+      projectLink.target = "_blank";
+      projectLink.rel = "noopener noreferrer";
+      projectLink.setAttribute("aria-label", "Visit " + story.project.name);
+      role.appendChild(projectLink);
+    }
+    byline.appendChild(role);
     wrap.appendChild(byline);
     return wrap;
   }
 
-  function storyQuote(story) {
+  function storyQuote(story, maxParagraphs) {
     const quote = el("blockquote", "builder-story-quote");
-    const paragraphs = Array.isArray(story.quote) ? story.quote : [story.quote];
+    const allParagraphs = Array.isArray(story.quote) ? story.quote : [story.quote];
+    const paragraphs = maxParagraphs ? allParagraphs.slice(0, maxParagraphs) : allParagraphs;
     paragraphs.filter(Boolean).forEach(function (paragraph) {
       const line = el("p");
       line.appendChild(el("strong", "", paragraph));
       quote.appendChild(line);
     });
     return quote;
+  }
+
+  function beginnerAdvice(story, expandable) {
+    if (!story.advice) return null;
+    if (!expandable) {
+      const advice = el("aside", "builder-advice");
+      advice.appendChild(el("strong", "", "Beginner advice"));
+      advice.appendChild(el("p", "", story.advice));
+      return advice;
+    }
+    const details = el("details", "builder-advice builder-advice-dropdown");
+    details.appendChild(el("summary", "", "Beginner advice"));
+    details.appendChild(el("p", "", story.advice));
+    return details;
   }
 
   function normalise(value) {
@@ -237,10 +285,29 @@
     return section;
   }
 
+  function buildsSection(story) {
+    if (!story.builds || !story.builds.length) return null;
+    const section = el("section", "builder-recommendation builder-builds", "");
+    const heading = el("div", "builder-recommendation-heading");
+    heading.appendChild(el("span", "", story.name));
+    heading.appendChild(el("strong", "", "Builds"));
+    section.appendChild(heading);
+    const builds = el("div", "builder-tool-grid", "");
+    story.builds.forEach(function (build) {
+      const card = createToolCard({ name: build.name, logo: "", link: build.link });
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      builds.appendChild(card);
+    });
+    section.appendChild(builds);
+    return section;
+  }
+
   function renderSpotlight(target) {
     const story = stories[0];
     if (!target) return;
     const card = el("article", "builder-spotlight-card");
+    card.appendChild(profile(story));
     const mainLink = el("a", "builder-spotlight-main");
     mainLink.href = "builders.html?builder=" + encodeURIComponent(story.slug) + "#builder-" + story.slug;
     mainLink.setAttribute("aria-label", "Read " + story.name + "'s full builder story");
@@ -248,9 +315,11 @@
     top.appendChild(el("span", "builder-card-kicker", story.label));
     top.appendChild(el("span", "builder-read-more", "Read the story ->"));
     mainLink.appendChild(top);
-    mainLink.appendChild(profile(story));
-    mainLink.appendChild(storyQuote(story));
+    mainLink.appendChild(storyQuote(story, 1));
+    mainLink.appendChild(el("span", "builder-see-more", "See more →"));
     card.appendChild(mainLink);
+    const advice = beginnerAdvice(story, true);
+    if (advice) card.appendChild(advice);
     card.appendChild(recommendation(story));
     target.replaceChildren(card);
   }
@@ -268,6 +337,10 @@
       card.appendChild(storyQuote(story));
       const detail = el("div", "builder-story-detail");
       if (story.story) detail.appendChild(el("p", "", story.story));
+      const advice = beginnerAdvice(story, false);
+      if (advice) detail.appendChild(advice);
+      const builds = buildsSection(story);
+      if (builds) detail.appendChild(builds);
       detail.appendChild(recommendation(story));
       if (story.takeaway) {
         const takeaway = el("p", "builder-takeaway");

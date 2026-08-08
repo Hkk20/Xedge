@@ -116,6 +116,10 @@
     .builder-story-quote p { margin: 0 0 16px; }
     .builder-story-quote p:last-child { margin-bottom: 0; }
     .builder-story-quote strong { font-weight: 700; }
+    .builder-see-more { display: inline-flex; margin: 3px 0 24px; color: #93c5fd; font-size: .86rem; font-weight: 700; }
+    .builder-advice { margin: 0 28px; padding: 15px 16px; border: 1px solid rgba(96, 165, 250, .2); border-radius: 12px; background: rgba(59, 130, 246, .07); color: #dbeafe; }
+    .builder-advice summary { cursor: pointer; color: #dbeafe; font-size: .84rem; font-weight: 700; }
+    .builder-advice p { margin: 12px 0 0; color: #aeb7c8; font-size: .88rem; line-height: 1.6; }
     .builder-summary { max-width: 760px; margin: 0; color: #aeb7c8; font-size: .9rem; line-height: 1.65; }
     .builder-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .builder-stack span { color: #bfdbfe; background: rgba(59, 130, 246, .1); border: 1px solid rgba(96, 165, 250, .2); border-radius: 100px; padding: 5px 10px; font-size: .74rem; font-weight: 700; }
@@ -124,6 +128,9 @@
     /* Builder story tool recommendations */
     .builder-spotlight-card { padding: 0; overflow: hidden; }
     .builder-spotlight-main { display: block; padding: 28px 28px 0; color: inherit; text-decoration: none; }
+    .builder-spotlight-card > .builder-profile { padding: 28px 28px 0; }
+    .builder-project-link { color: #93c5fd; text-decoration: none; font-weight: 700; }
+    .builder-project-link:hover { color: #dbeafe; text-decoration: underline; }
     .builder-spotlight-main:hover .builder-read-more { color: #dbeafe; }
     .builder-recommendation { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; margin-top: 25px; padding: 24px 28px 28px; border-top: 1px solid rgba(255,255,255,.09); }
     .builder-recommendation-heading { display: grid; align-content: start; gap: 4px; color: #8b93b0; font-size: .74rem; line-height: 1.25; text-transform: uppercase; letter-spacing: .08em; }
@@ -136,7 +143,9 @@
     .builder-tool-arrow { margin-left: auto; color: #93c5fd; font-size: .85rem; }
 
     @media (max-width: 640px) {
-      .builder-spotlight-main { padding: 22px 22px 0; }
+      .builder-spotlight-main, .builder-spotlight-card > .builder-profile { padding-left: 22px; padding-right: 22px; }
+      .builder-spotlight-card > .builder-profile { padding-top: 22px; }
+      .builder-advice { margin: 0 22px; }
       .builder-recommendation { grid-template-columns: 1fr; padding: 20px 22px 22px; }
       .builder-tool-grid { grid-template-columns: 1fr; }
     }
