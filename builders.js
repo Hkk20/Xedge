@@ -68,6 +68,23 @@
       takeaway: "Pick the tools that let you keep moving, then learn them deeply."
     },
     {
+      slug: "mockapapella",
+      name: "Mockapapella",
+      role: "Indie builder",
+      initials: "M",
+      photo: "assets/builders/mockapapella-v2.png",
+      accent: "linear-gradient(135deg, #b45309, #2563eb)",
+      label: "Latest builder",
+      publishedAt: "2026-08-10",
+      quote: [
+        "There isn't really a stack behind it — it's literally just Codex.",
+        "I asked it to build a custom CAD program with a realistic physics engine, make it run in the browser with WebGPU, and connect it to the McMaster-Carr catalog. Now I can tell the AI what to build, have it source stock parts, assemble them, and simulate the result.",
+        "It has been working autonomously on the project for the last 18 hours."
+      ],
+      stack: ["Codex"],
+      takeaway: "Give a capable agent a clear outcome, then let it carry the implementation forward."
+    },
+    {
       slug: "alex-finn-vibe-code-stack",
       name: "Alex Finn",
       role: "Founder, Ship/It Weekly",
