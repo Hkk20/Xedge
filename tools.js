@@ -18,6 +18,7 @@ const XE = {
 
   CACHE_KEY:     "xedge_tools_v3",       // bumped — auto-clears old Sheets cache
   CACHE_TTL:     24 * 60 * 60 * 1000,    // 24 hours
+  CACHE_KEY:     "xedge_tools_v4",
   SELECTED_KEY:  "xedge_selected_tool",
 
   PLACEHOLDER_BG: "1e293b",
@@ -102,7 +103,7 @@ function mapRow(d) {
     id:                d.id               || "",
     name:              d.name             || d.title || "Unknown",
     category:          d.category         || "",
-    logo_url:          d.logo_url         || "",
+    logo_url:          d.logo_url         || d.logo || "",
     link:              d.link             || "#",
     short_description: d.short_description || d.short || "",
     long_description:  d.long_description  || d.description || "",
